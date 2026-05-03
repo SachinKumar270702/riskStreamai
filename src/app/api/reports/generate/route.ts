@@ -23,7 +23,17 @@ export async function POST(req: NextRequest) {
     custom:                 title ?? 'Custom Report',
   }
 
-  const newReport = {
+  const newReport: {
+    id: string
+    type: ReportType
+    title: string
+    format: ExportFormat
+    status: 'generating' | 'ready' | 'failed'
+    createdAt: string
+    sizeKb: number
+    downloadUrl: string
+    filters: Record<string, string>
+  } = {
     id: `rpt${Date.now()}`,
     type: type as ReportType,
     title: reportTitles[type as ReportType],
