@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { alertsStore } from '@/app/api/alerts/route'
+import { alertsStore } from '@/lib/alertsStore'
 
 export async function PATCH(
   req: NextRequest,

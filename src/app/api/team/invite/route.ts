@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { membersStore } from '@/app/api/team/members/route'
+import { membersStore } from '@/lib/teamStore'
 
 export async function POST(req: NextRequest) {
   const body = await req.json()
@@ -26,9 +26,5 @@ export async function POST(req: NextRequest) {
   }
   membersStore.push(newMember)
 
-  return NextResponse.json({
-    success: true,
-    message: `Invitation sent to ${email} as ${role}`,
-    member: newMember,
-  }, { status: 201 })
+  return NextResponse.json({ success: true, message: `Invitation sent to ${email} as ${role}`, member: newMember }, { status: 201 })
 }
